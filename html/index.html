@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="bg">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0" />
+		<title>Observability Demo - Nginx Monitoring</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				min-height: 100vh;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				padding: 20px;
+			}
+
+			.container {
+				background: white;
+				border-radius: 20px;
+				box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+				padding: 50px;
+				max-width: 800px;
+				text-align: center;
+			}
+
+			h1 {
+				color: #333;
+				margin-bottom: 20px;
+				font-size: 2.5em;
+			}
+
+			.badge {
+				display: inline-block;
+				background: #667eea;
+				color: white;
+				padding: 10px 20px;
+				border-radius: 25px;
+				margin: 10px 5px;
+				font-size: 0.9em;
+			}
+
+			.info {
+				margin: 30px 0;
+				padding: 20px;
+				background: #f8f9fa;
+				border-radius: 10px;
+				color: #555;
+				line-height: 1.6;
+			}
+
+			.counter {
+				margin-top: 30px;
+				font-size: 1.2em;
+				color: #667eea;
+			}
+
+			button {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				border: none;
+				padding: 15px 40px;
+				font-size: 1.1em;
+				border-radius: 30px;
+				cursor: pointer;
+				margin-top: 20px;
+				transition: transform 0.2s;
+			}
+
+			button:hover {
+				transform: scale(1.05);
+			}
+
+			button:active {
+				transform: scale(0.95);
+			}
+
+			.metrics-link {
+				margin-top: 20px;
+				font-size: 0.9em;
+			}
+
+			.metrics-link a {
+				color: #667eea;
+				text-decoration: none;
+			}
+
+			.metrics-link a:hover {
+				text-decoration: underline;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<h1>🚀 Observability Demo</h1>
+
+			<div>
+				<span class="badge">Nginx</span>
+				<span class="badge">Prometheus</span>
+				<span class="badge">Grafana</span>
+			</div>
+
+			<div class="info">
+				<p><strong>Добре дошли в демо системата за мониторинг!</strong></p>
+				<p>Този уеб сървър се следи в реално време от Prometheus и Grafana.</p>
+				<p>
+					Всеки път, когато рефрешнете тази страница, метриките се актуализират.
+				</p>
+			</div>
+
+			<div class="counter">
+				<p>
+					📊 Брой посещения на тази страница: <strong id="visit-count">0</strong>
+				</p>
+			</div>
+
+			<button onclick="refreshPage()">🔄 Генерирай трафик</button>
+
+			<div class="metrics-link">
+				<p>
+					📈
+					<a
+						href="/metrics"
+						target="_blank"
+						>Виж Nginx метрики</a
+					>
+				</p>
+				<p>
+					📊
+					<a
+						href="http://localhost:3000"
+						target="_blank"
+						>Отвори Grafana Dashboard</a
+					>
+				</p>
+				<p>
+					💾
+					<a
+						href="http://localhost:9090"
+						target="_blank"
+						>Отвори Prometheus</a
+					>
+				</p>
+			</div>
+		</div>
+
+		<script>
+			// Increment and display visit counter
+			let visitCount = localStorage.getItem("visitCount") || 0;
+			visitCount++;
+			localStorage.setItem("visitCount", visitCount);
+			document.getElementById("visit-count").textContent = visitCount;
+
+			function refreshPage() {
+				location.reload();
+			}
+
+			// Add some animation
+			document.querySelector(".container").style.opacity = "0";
+			document.querySelector(".container").style.transform = "translateY(20px)";
+			setTimeout(() => {
+				document.querySelector(".container").style.transition = "all 0.5s ease";
+				document.querySelector(".container").style.opacity = "1";
+				document.querySelector(".container").style.transform = "translateY(0)";
+			}, 100);
+		</script>
+	</body>
+</html>
